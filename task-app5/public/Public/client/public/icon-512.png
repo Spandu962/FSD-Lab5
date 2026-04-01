@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Generate Icon</title>
+</head>
+<body>
+  <canvas id="iconCanvas" width="512" height="512"></canvas>
+
+  <script>
+    const canvas = document.getElementById("iconCanvas");
+    const ctx = canvas.getContext("2d");
+
+    // Background
+    ctx.fillStyle = "#0d6efd"; // blue
+    ctx.fillRect(0, 0, 512, 512);
+
+    // Text
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "bold 200px Arial";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText("S", 256, 256); // Change "S" to your name initial
+
+    // Download image
+    const link = document.createElement("a");
+    link.download = "icon-512.png";
+    link.href = canvas.toDataURL("image/png");
+    link.click();
+  </script>
+</body>
+</html>
